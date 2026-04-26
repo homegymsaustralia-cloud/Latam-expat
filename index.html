@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Global Policy Tracker — jacob.investing</title>
+<meta name="description" content="A live tier ranking of 60+ jurisdictions for property investors, with policy, demographics, tourism, ownership rules and social integration data." />
+<meta property="og:title" content="Global Policy Tracker — jacob.investing" />
+<meta property="og:description" content="A tier-ranked, filterable atlas of 60+ jurisdictions for international property investors." />
+<meta name="theme-color" content="#0d0a07" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0d0a07;
+    --bg-2: #14110d;
+    --surface: #1a1612;
+    --surface-2: #221d18;
+    --line: #2a241d;
+    --line-bright: #3a3127;
+    --text: #f5efe6;
+    --text-2: #a8a195;
+    --text-3: #6f685e;
+    --amber: #d97a2c;
+    --amber-bright: #e89043;
+    --gold: #b89456;
+    --teal: #5a8b87;
+    --rust: #a85a3e;
+    --gray: #4a443c;
+    --t1: var(--amber);
+    --t2: var(--gold);
+    --t3: var(--teal);
+    --t4: var(--rust);
+    --t5: var(--gray);
+    --serif: 'Fraunces', 'Times New Roman', serif;
+    --sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(ellipse at top, rgba(217,122,44,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(90,139,135,0.03) 0%, transparent 50%);
+  }
+
+  /* Subtle film grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 2;
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(13,10,7,0.85);
+    backdrop-filter: blur(12px);
+    position: relative;
+    top: 0;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .brand-mark {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+    text-transform: uppercase;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1;
+  }
+  .brand-name b {
+    font-weight: 600;
+    font-style: normal;
+  }
+  .header-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+    text-align: right;
+    text-transform: uppercase;
+  }
+  .header-meta .live {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    margin-right: 6px;
+    vertical-align: middle;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 2;
+    padding: 56px 20px 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 7vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    font-variation-settings: "opsz" 144, "SOFT" 0;
+  }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--amber);
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .hero-sub {
+    max-width: 640px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.55;
+    margin-bottom: 28px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--text);
+  }
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  /* CONTROLS */
+  .controls {
+    position: relative;
+    top: 71px;
+    z-index: 5;
+    background: rgba(13,10,7,0.92);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 20px;
+  }
+  .controls-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .control-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-right: 4px;
+    min-width: 56px;
+  }
+  .chip {
+    background: transparent;
+    border: 1px solid var(--line-bright);
+    color: var(--text-2);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 160ms ease;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip:hover {
+    border-color: var(--text-2);
+    color: var(--text);
+  }
+  .chip.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .chip[data-tier="1"].active { background: var(--t1); border-color: var(--t1); color: #1a0e02; }
+  .chip[data-tier="2"].active { background: var(--t2); border-color: var(--t2); color: #1a1304; }
+  .chip[data-tier="3"].active { background: var(--t3); border-color: var(--t3); color: #051210; }
+  .chip[data-tier="4"].active { background: var(--t4); border-color: var(--t4); color: #170503; }
+  .chip[data-tier="5"].active { background: var(--t5); border-color: var(--t5); color: var(--text); }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line-bright);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 10px 14px 10px 38px;
+    font-family: var(--sans);
+    font-size: 14px;
+    transition: border-color 160ms ease;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--amber);
+  }
+  .search-input::placeholder { color: var(--text-3); }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-3);
+    pointer-events: none;
+  }
+
+  .sort-select {
+    background: var(--surface);
+    border: 1px solid var(--line-bright);
+    color: var(--text);
+    padding: 10px 32px 10px 14px;
+    border-radius: 8px;
+    font-family: var(--sans);
+    font-size: 13px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8a195' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+
+  /* RESULT INFO */
+  .result-bar {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 20px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    position: relative;
+    z-index: 2;
+  }
+  .result-bar b {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* GRID */
+  .grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+  }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1080px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    background: var(--bg-2);
+    padding: 22px 22px 20px;
+    cursor: pointer;
+    transition: background 200ms ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 220px;
+  }
+  .card:hover {
+    background: var(--surface);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--card-color, var(--gray));
+    transition: width 200ms ease;
+  }
+  .card:hover::before { width: 5px; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+  .card-flag {
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .card-name {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    line-height: 1.1;
+    font-variation-settings: "opsz" 60;
+  }
+  .card-region {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-top: 6px;
+  }
+  .tier-badge {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--card-color, var(--gray));
+    color: var(--card-color, var(--gray));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1;
+    position: relative;
+  }
+  .tier-badge::after {
+    content: attr(data-trend);
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--bg-2);
+    color: var(--card-color);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-style: normal;
+    border: 1px solid var(--card-color);
+    border-radius: 999px;
+    padding: 1px 4px;
+    line-height: 1;
+  }
+  .tier-badge[data-trend=""]::after { display: none; }
+
+  .card-summary {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.4;
+    font-weight: 400;
+  }
+  .card-summary strong {
+    color: var(--card-color, var(--text));
+    font-style: normal;
+    font-weight: 500;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .card-policy {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .card-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    margin-top: auto;
+  }
+  .metric {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .metric-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .metric-value {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .metric-value.pos { color: #6fa86d; }
+  .metric-value.neg { color: #c25e4d; }
+  .metric-value.muted { color: var(--text-3); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,3,1,0.85);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    overflow-y: auto;
+    padding: 20px;
+    animation: fadeIn 200ms ease;
+  }
+  .modal-overlay.open { display: block; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal {
+    background: var(--bg-2);
+    border: 1px solid var(--line-bright);
+    max-width: 800px;
+    margin: 20px auto;
+    position: relative;
+    animation: slideUp 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    background: var(--surface);
+    border: 1px solid var(--line-bright);
+    color: var(--text);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    z-index: 2;
+    transition: all 160ms ease;
+  }
+  .modal-close:hover {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .modal-hero {
+    padding: 32px 28px 24px;
+    border-bottom: 1px solid var(--line);
+    border-left: 4px solid var(--card-color, var(--gray));
+  }
+  .modal-region {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 10px;
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(32px, 6vw, 48px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 14px;
+    font-variation-settings: "opsz" 144, "SOFT" 50;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .modal-title .flag { font-size: 0.8em; }
+  .modal-tier-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .modal-tier-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--card-color);
+    border: 1px solid var(--card-color);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+  .modal-summary {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--text-2);
+  }
+
+  .modal-section {
+    padding: 24px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-section:last-child { border-bottom: none; }
+  .modal-section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .modal-section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .modal-policy {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+  }
+  .data-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .data-cell .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .data-cell .value {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .data-cell .value.mono {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .data-cell .value.pos { color: #6fa86d; }
+  .data-cell .value.neg { color: #c25e4d; }
+  .data-cell .sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    margin-top: 2px;
+  }
+
+  .ownership-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .ownership-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 14px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .ownership-row:first-child { border-top: none; padding-top: 0; }
+  .ownership-row .key {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .ownership-row .val {
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .ownership-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .ownership-rating.open { color: #6fa86d; border-color: #3d5a3c; background: rgba(111,168,109,0.06); }
+  .ownership-rating.mostly { color: #b89456; border-color: #4d3f24; background: rgba(184,148,86,0.06); }
+  .ownership-rating.moderate { color: #d97a2c; border-color: #5e3613; background: rgba(217,122,44,0.06); }
+  .ownership-rating.restricted { color: #c25e4d; border-color: #5a2a22; background: rgba(194,94,77,0.06); }
+  .ownership-rating.prohibited { color: #6f685e; border-color: var(--line-bright); background: var(--surface); }
+
+  .social-tier-display {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .social-pip {
+    flex: 1;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+  }
+  .social-pip.fill { background: var(--amber); }
+
+  /* FOOTER CTA */
+  .footer-cta {
+    position: relative;
+    z-index: 2;
+    background: var(--bg-2);
+    border-top: 1px solid var(--line);
+    padding: 64px 20px 40px;
+    text-align: center;
+  }
+  .footer-cta-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .footer-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 20px;
+  }
+  .footer-cta h2 {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(28px, 5vw, 44px);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    font-variation-settings: "opsz" 144, "SOFT" 100;
+  }
+  .footer-cta p {
+    color: var(--text-2);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+  .footer-button {
+    display: inline-block;
+    background: var(--amber);
+    color: var(--bg);
+    padding: 14px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 200ms ease;
+    border: 1px solid var(--amber);
+  }
+  .footer-button:hover {
+    background: transparent;
+    color: var(--amber);
+  }
+  .footer-meta {
+    margin-top: 40px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .footer-meta a { color: var(--text-2); text-decoration: none; }
+  .footer-meta a:hover { color: var(--amber); }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 60px 24px;
+    text-align: center;
+    background: var(--bg-2);
+    color: var(--text-3);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 18px;
+  }
+
+  /* mobile tweaks */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px 24px; }
+    .hero-stats { gap: 24px; }
+    .hero-stat-num { font-size: 22px; }
+    .controls { padding: 12px 16px; top: 65px; }
+    .control-row { gap: 6px; }
+    .chip { padding: 6px 10px; font-size: 10px; }
+    .control-label { min-width: auto; flex-basis: 100%; margin-bottom: 2px; }
+    .modal-hero { padding: 28px 22px 20px; }
+    .modal-section { padding: 20px 22px; }
+    .ownership-row { grid-template-columns: 1fr; gap: 4px; }
+    .modal-close { top: 10px; right: 10px; }
+  }
+
+  /* Lock body when modal open */
+  body.modal-open { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">jacob.investing</div>
+      <div class="brand-name">Global <b>Tracker</b></div>
+    </div>
+    <div class="header-meta">
+      <span class="live"></span>April 2026 Edition
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">— Investor's Atlas / 60+ Jurisdictions</div>
+  <h1>Where the world is <em>investable</em>, and where it isn't.</h1>
+  <p class="hero-sub">A tier-ranked, filterable view of every major jurisdiction we track. Property law, demographic trajectory, tourism trend, ownership rules and social fabric — assembled for the international investor making real allocation decisions.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-countries">—</div><div class="hero-stat-label">Jurisdictions</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-t1">—</div><div class="hero-stat-label">Tier 1 — Active</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-t2">—</div><div class="hero-stat-label">Tier 2 — Conditional</div></div>
+    <div class="hero-stat"><div class="hero-stat-num" id="stat-avoid">—</div><div class="hero-stat-label">Avoid / Inaccessible</div></div>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="control-row">
+      <span class="control-label">Tier</span>
+      <button class="chip active" data-filter="tier" data-value="all">All</button>
+      <button class="chip" data-filter="tier" data-value="1" data-tier="1">T1 · Active</button>
+      <button class="chip" data-filter="tier" data-value="2" data-tier="2">T2 · Solid</button>
+      <button class="chip" data-filter="tier" data-value="3" data-tier="3">T3 · Watch</button>
+      <button class="chip" data-filter="tier" data-value="4" data-tier="4">T4 · Caution</button>
+      <button class="chip" data-filter="tier" data-value="5" data-tier="5">T5 · Avoid</button>
+    </div>
+    <div class="control-row">
+      <span class="control-label">Region</span>
+      <button class="chip active" data-filter="region" data-value="all">All</button>
+      <button class="chip" data-filter="region" data-value="Latin America">Lat Am</button>
+      <button class="chip" data-filter="region" data-value="Caribbean">Caribbean</button>
+      <button class="chip" data-filter="region" data-value="Southeast Asia">SE Asia</button>
+      <button class="chip" data-filter="region" data-value="Eastern Europe">E. Europe</button>
+      <button class="chip" data-filter="region" data-value="Southern Europe">S. Europe</button>
+      <button class="chip" data-filter="region" data-value="Africa & ME">Africa &amp; ME</button>
+      <button class="chip" data-filter="region" data-value="North America">N. America</button>
+    </div>
+    <div class="control-row">
+      <div class="search-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="search" placeholder="Search country…" />
+      </div>
+      <select class="sort-select" id="sort">
+        <option value="tier">Sort: Tier</option>
+        <option value="name">Sort: A → Z</option>
+        <option value="tourism">Sort: Tourism Score</option>
+        <option value="popgrowth">Sort: Population Growth</option>
+        <option value="price-low">Sort: Price (low → high)</option>
+        <option value="price-high">Sort: Price (high → low)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="result-bar">
+  <div><b id="result-count">—</b> jurisdictions shown</div>
+  <div id="result-context">All Tiers · All Regions</div>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<section class="footer-cta">
+  <div class="footer-cta-inner">
+    <div class="footer-eyebrow">— Beyond the Tracker</div>
+    <h2>The next layer is on Instagram.</h2>
+    <p>This is the public version. The full investor framework — entry strategy, capital structuring, the city-level deals I'm tracking, and the macro thesis behind every call — lives on jacob.investing. If the Pereira-class opportunities I'm working on right now are interesting, that's where you'll find them.</p>
+    <a href="https://instagram.com/jacob.investing" class="footer-button" target="_blank" rel="noopener">Follow @jacob.investing</a>
+    <div class="footer-meta">
+      Last updated April 2026 · Data is qualitative analysis, not financial advice · <a href="https://instagram.com/jacob.investing">@jacob.investing</a>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="modal" role="dialog" aria-modal="true">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ————————————————————————————————————————————————————————————————
+// DATASET
+// ————————————————————————————————————————————————————————————————
+
+const COUNTRIES = [
+  // LATIN AMERICA
+  {
+    name: "Argentina", flag: "🇦🇷", region: "Latin America",
+    tier: 1, trend: "↑↑", summary: "Active opportunity",
+    policy: "Milei has broken the inflation cycle (31.8% from 254%). Currency controls lifted April 2025. Rent controls abolished — landlords now negotiate freely. Tax amnesty (Blanqueo) channelling undeclared capital into real estate. Mortgage lending at highest volume in years. Rural land repeal frozen pending Supreme Court but urban ownership is fully open. Biggest gap between stale data and current reality of any country on this list.",
+    pop: { current: "47.7M", growth1990: "+46%", annual: "+0.7%/yr", tfr: 2.2, projection: "+7%" },
+    tourism: { visitors: "6.7M", recent: "-9%", longer: "-12%", score: 35, status: "At risk" },
+    property: { city1: "Buenos Aires", price1: 2370, city2: "Córdoba", price2: 1100, yoy: "-8%", pricetier: "High ($2-5k)", trend: "Volatile" },
+    ownership: { rating: "Moderate", urban: "Fully open, equal rights", rural: "Ley de Tierras still in effect (Milei repeal frozen by courts)", restrictions: "15% foreign ownership cap per province; max 1,000 ha per individual; no water-adjacent or border rural land" },
+    social: { tier: 2, note: "Porteños love talking, love showing off their city, love a foreigner who appreciates it." }
+  },
+  {
+    name: "Panama", flag: "🇵🇦", region: "Latin America",
+    tier: 1, trend: "↑", summary: "Time-sensitive — October 2026 deadline",
+    policy: "Territorial tax, clean freehold ownership, strong economy (~4% growth projected 2026). Qualified Investor Visa still at $300k threshold — rises to $500k in October 2026. New investor programme launched early 2026 with citizenship pathway after 5 years, minimal presence required. Hard deadline in six months.",
+    pop: { current: "4.6M", growth1990: "+90%", annual: "+1.3%/yr", tfr: 2.2, projection: "+14%" },
+    tourism: { visitors: "2.3M", recent: "+14%", longer: "+20%", score: 72, status: "Growing" },
+    property: { city1: "Panama City", price1: 2472, city2: "Boquete", price2: 1800, yoy: "+3%", pricetier: "High ($2-5k)", trend: "Stable" },
+    ownership: { rating: "Open", urban: "Full freehold, same rights as citizens", rural: "Full freehold permitted", restrictions: "No border-zone prohibition; protected environmental areas off-limits" },
+    social: { tier: 2, note: "Cosmopolitan city, very used to internationals, groups are diverse by default." }
+  },
+  {
+    name: "Dominican Republic", flag: "🇩🇴", region: "Caribbean",
+    tier: 1, trend: "→", summary: "Active opportunity",
+    policy: "Record FDI of $5.03B in 2025 (fourth straight record). 11.6M tourists in 2025. Property up 10–12% annually. CONFOTUR exemption gives qualifying buyers 15-year property tax holiday and 3% transfer tax exemption. Title registration reform launched December 2025 addressing the main historical risk. Miches and North Coast are better value than saturated Punta Cana now.",
+    pop: { current: "11.5M", growth1990: "+62%", annual: "+0.9%/yr", tfr: 2.3, projection: "+8%" },
+    tourism: { visitors: "11.2M", recent: "+9%", longer: "+32%", score: 88, status: "Boom" },
+    property: { city1: "Santo Domingo", price1: 2212, city2: "Punta Cana", price2: 3500, yoy: "+9%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "Full freehold for foreigners", rural: "Permitted; maritime zone rules apply", restrictions: "Coastal maritime zone subject to special concession rules" },
+    social: { tier: 1, note: "Party-first culture, foreigner = exciting addition not a liability." }
+  },
+  {
+    name: "Brazil", flag: "🇧🇷", region: "Latin America",
+    tier: 2, trend: "↑", summary: "Currency-carry play",
+    policy: "BRL weakness compresses USD entry costs significantly, making STR yields in Fortaleza/Salvador/João Pessoa very strong in USD terms. Urban property fully open to foreigners. Lula government has signalled higher investment income taxes but none have materialised at damaging levels yet. Currency-carry play as much as real estate thesis. Watch federal tax policy.",
+    pop: { current: "217.0M", growth1990: "+45%", annual: "+0.7%/yr", tfr: 1.7, projection: "+6%" },
+    tourism: { visitors: "9.5M", recent: "+45%", longer: "+28%", score: 80, status: "Boom" },
+    property: { city1: "São Paulo", price1: 2022, city2: "Rio de Janeiro", price2: 1500, yoy: "+12%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Moderate", urban: "Full freehold, equal rights", rural: "Capped at 25% of municipality; 50 modules max per individual", restrictions: "Rural cap enforced; border zone (150 km) requires congressional approval; urban fully open" },
+    social: { tier: 1, note: "São Paulo/Rio social circles absorb foreigners fast, especially if you show effort." }
+  },
+  {
+    name: "El Salvador", flag: "🇸🇻", region: "Latin America",
+    tier: 2, trend: "↑", summary: "Security transformation thesis",
+    policy: "Bitcoin mandatory acceptance softened (now voluntary) to secure $1.4B IMF deal — removes merchant friction while preserving brand. Credit rating upgraded CCC+ to B- in 2025. Tourism up 300% in targeted sectors. Tether and Bitfinex moving offices there. $1M citizenship-by-investment in BTC or USDT now exists. Security transformation is the real story — Bukele's crackdown has materially changed the residential calculus.",
+    pop: { current: "6.6M", growth1990: "+29%", annual: "+0.4%/yr", tfr: 1.9, projection: "+4%" },
+    tourism: { visitors: "3.9M", recent: "+17%", longer: "+81%", score: 91, status: "Boom" },
+    property: { city1: "San Salvador", price1: 1900, city2: "Santa Ana", price2: 950, yoy: "+15%", pricetier: "High ($2-5k)", trend: "Surging" },
+    ownership: { rating: "Mostly open", urban: "Full freehold, equal rights", rural: "Foreigners permitted; no cap", restrictions: "Some agricultural land zoning rules; no major bar" },
+    social: { tier: 1, note: "Underrated. Young crowd especially, very 'come with us' energy." }
+  },
+  {
+    name: "Paraguay", flag: "🇵🇾", region: "Latin America",
+    tier: 2, trend: "→", summary: "Tax structuring play (not property)",
+    policy: "Territorial tax system unchanged and intact — foreign rental income, capital gains, and offshore returns untaxed. ~120 days physical presence required for residency formalisation. Lowest-friction territorial tax jurisdiction in the Americas. Not a property investment thesis — a tax structuring play.",
+    pop: { current: "8.1M", growth1990: "+91%", annual: "+1.3%/yr", tfr: 2.3, projection: "+14%" },
+    tourism: { visitors: "0.6M", recent: "+3%", longer: "+8%", score: 32, status: "At risk" },
+    property: { city1: "Asunción", price1: 1150, city2: "Ciudad del Este", price2: 750, yoy: "+3%", pricetier: "Mid ($1-2k)", trend: "Stable" },
+    ownership: { rating: "Mostly open", urban: "Full freehold, equal rights", rural: "Foreigners may own; no nationality cap", restrictions: "50 km border zone restricted; some rural registration rules" },
+    social: { tier: 2, note: "Surprising one. Asunción nightlife is warm and foreigners are a novelty in a good way." }
+  },
+  {
+    name: "Belize", flag: "🇧🇿", region: "Caribbean",
+    tier: 2, trend: "→", summary: "Boring and reliable",
+    policy: "Full freehold title, no nationality restrictions, common-law title system, USD-pegged currency. San Pedro (Ambergris Caye) has a structural demand anchor in the UNESCO Barrier Reef. No major policy changes. Small and illiquid, relationship-driven. Boring and reliable.",
+    pop: { current: "430k", growth1990: "+135%", annual: "+1.4%/yr", tfr: 2.3, projection: "+15%" },
+    tourism: { visitors: "550k", recent: "+6%", longer: "+10%", score: 58, status: "Steady" },
+    property: { city1: "Belize City", price1: 1800, city2: "San Pedro", price2: 3800, yoy: "+6%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold title available", rural: "Full freehold; offshore companies common", restrictions: "No nationality-based cap; common-law title system" },
+    social: { tier: 5, note: "Small country, Belizeans are friendly but social circles are tight-knit." }
+  },
+  {
+    name: "Mexico", flag: "🇲🇽", region: "Latin America",
+    tier: 2, trend: "↓", summary: "Thesis-specific only — nearshoring",
+    policy: "Plan Mexico (Jan 2025) targets nearshoring and semiconductor export growth with MXN 30B in tax deductions through 2026. Rental yields averaging 6.13%, price appreciation 8.71% YoY to Sept 2025. Fideicomiso structure unchanged for coastal/beachfront. Headwind: 2024 judicial reforms creating institutional uncertainty. 2026 USMCA review is a binary risk event. Nearshoring LTR thesis (Monterrey, Guadalajara) more compelling than coastal STR.",
+    pop: { current: "132.0M", growth1990: "+57%", annual: "+0.9%/yr", tfr: 1.9, projection: "+8%" },
+    tourism: { visitors: "45.0M", recent: "+7%", longer: "+31%", score: 75, status: "Growing" },
+    property: { city1: "Mexico City", price1: 3651, city2: "Monterrey", price2: 4209, yoy: "+8%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Moderate", urban: "Open outside restricted zone", rural: "Restricted zone requires fideicomiso trust", restrictions: "Foreigners cannot hold direct title within 50 km of coast / 100 km of border — must use bank trust (fideicomiso) or Mexican corporation" },
+    social: { tier: 1, note: "Especially Mexico City/Guadalajara. Groups are large, loud and open." }
+  },
+  {
+    name: "Guatemala", flag: "🇬🇹", region: "Latin America",
+    tier: 2, trend: "↑", summary: "Antigua-specific opportunity",
+    policy: "Arévalo anti-corruption government (since Jan 2024) has improved institutional confidence. Antigua micro-market is real — UNESCO colonial heritage, volcano tourism, boutique hotel demand, active freehold market for foreigners. Art. 123 border restriction (15km) doesn't affect Antigua. Country-level infrastructure remains challenging outside tourist corridor.",
+    pop: { current: "20.5M", growth1990: "+123%", annual: "+1.4%/yr", tfr: 2.6, projection: "+16%" },
+    tourism: { visitors: "2.1M", recent: "+12%", longer: "+33%", score: 65, status: "Growing" },
+    property: { city1: "Guatemala City", price1: 1350, city2: "Antigua", price2: 2200, yoy: "+5%", pricetier: "Mid ($1-2k)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "Full freehold, equal to citizens", rural: "Full freehold outside border strip", restrictions: "Art. 123 Constitution: 15 km from any land border prohibited even via local company" },
+    social: { tier: 2, note: "Especially Antigua. Expat-local mixing is culturally normal there." }
+  },
+  {
+    name: "Ecuador", flag: "🇪🇨", region: "Latin America",
+    tier: 3, trend: "→", summary: "Watch — security trajectory critical",
+    policy: "Noboa military-backed security crackdown beginning to show murder rate declines after 2023–2024 crisis. Full freehold ownership, very low prices, stunning Pacific coast geography. If security trajectory holds through 2026, this is a buy before anyone else arrives. Quito is safest major city. Pacific coast (Montañita, Manta, Salinas) is the STR corridor. Not confirmed yet — watch.",
+    pop: { current: "18.9M", growth1990: "+96%", annual: "+1.4%/yr", tfr: 2.0, projection: "+13%" },
+    tourism: { visitors: "1.5M", recent: "-3%", longer: "+5%", score: 33, status: "At risk" },
+    property: { city1: "Quito", price1: 1400, city2: "Guayaquil", price2: 1100, yoy: "+1%", pricetier: "Mid ($1-2k)", trend: "Flat" },
+    ownership: { rating: "Mostly open", urban: "Full freehold, equal rights", rural: "Equal rights outside restricted zones", restrictions: "50 km border strip prohibited; coastal zone special rules" },
+    social: { tier: 2, note: "Quito especially, young crowd is very open." }
+  },
+  {
+    name: "Peru", flag: "🇵🇪", region: "Latin America",
+    tier: 2, trend: "↓", summary: "Political chaos, intact macro",
+    policy: "Eight presidents in under a decade. Boluarte impeached Oct 2025, Jerí impeached Feb 2026, Balcázar interim ahead of April 2026 elections. Yet Lima sales hit 24,713 homes in 2025 (+19%), investment grade maintained by all three agencies. Law 32449 (Sept 2025) creates private Special Economic Zones. Political chaos is at executive level while macro/legal frameworks remain intact. April 2026 election outcome is the key variable — far-left winner changes calculus.",
+    pop: { current: "34.6M", growth1990: "+59%", annual: "+1.0%/yr", tfr: 2.2, projection: "+10%" },
+    tourism: { visitors: "4.2M", recent: "+29%", longer: "+15%", score: 63, status: "Growing" },
+    property: { city1: "Lima", price1: 1867, city2: "Cusco", price2: 1150, yoy: "+4%", pricetier: "Mid ($1-2k)", trend: "Stable" },
+    ownership: { rating: "Mostly open", urban: "Full freehold, equal rights", rural: "Equal rights outside border zone", restrictions: "50 km from land borders closed; court approval can override" },
+    social: { tier: 4, note: "Lima social scene is open, especially around expat-adjacent areas like Miraflores/Barranco." }
+  },
+  {
+    name: "Chile", flag: "🇨🇱", region: "Latin America",
+    tier: 3, trend: "↓", summary: "Sluggish domestic property",
+    policy: "Building permits in Greater Santiago down 25.4% YoY in 2025. 100,000+ unsold residential units, 27.6 months of stock. New construction permit streamlining law (Ley 21.718, May 2025) may increase supply further. Tourism recovery is real but domestic property market is genuinely sluggish. Rule-of-law jurisdiction, fully open foreign ownership, mortgage rates down to ~4.1%. Patagonia adventure tourism niche is the undervalued corner.",
+    pop: { current: "19.5M", growth1990: "+48%", annual: "+0.7%/yr", tfr: 1.5, projection: "+6%" },
+    tourism: { visitors: "6.0M", recent: "+40%", longer: "+16%", score: 82, status: "Boom" },
+    property: { city1: "Santiago", price1: 2420, city2: "Valparaíso", price2: 1400, yoy: "+5%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "Full freehold, equal rights", rural: "Equal rights outside restricted zones", restrictions: "Border strip and some coastal zones closed to foreigners" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "Costa Rica", flag: "🇨🇷", region: "Latin America",
+    tier: 3, trend: "↓", summary: "Mature, priced for institutional safety",
+    policy: "Post-pandemic price correction: single-family homes down ~29%, condos down 11%. Maritime zone law permanently restricts: first 50m from high tide is public domain, next 150m is concession-only (foreigners capped at 49% unless 5+ years resident). Digital nomad visa active ($3k/month income). Santa Teresa/Nosara/Tamarindo now mature and priced accordingly. Most institutionally stable in Central America but pricing reflects it — overpriced for yield.",
+    pop: { current: "5.3M", growth1990: "+73%", annual: "+0.8%/yr", tfr: 1.6, projection: "+5%" },
+    tourism: { visitors: "3.0M", recent: "+8%", longer: "+35%", score: 68, status: "Growing" },
+    property: { city1: "San José", price1: 2546, city2: "Tamarindo", price2: 3100, yoy: "+4%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "Full freehold, equal rights", rural: "Freehold OK; coastal zone is concession-only", restrictions: "Maritime Zone Law: first 50 m public beach, next 150 m leasehold concession only — not freehold" },
+    social: { tier: 2, note: "'Pura vida' isn't just a saying. Relaxed inclusion." }
+  },
+  {
+    name: "Uruguay", flag: "🇺🇾", region: "Latin America",
+    tier: 4, trend: "↓↓", summary: "Window closed for new investors",
+    policy: "Major policy shift effective January 1, 2026: real estate investment threshold for 10-year foreign income tax holiday raised from ~$590k to ~$2M (Law 20.446). Foreign-sourced income now taxed at 12% IRPF for new residents not qualifying for grandfathered status. New alternative: $100k/year for 11 years into National Innovation Fund. Existing residents before Dec 31, 2025 are grandfathered. Window closed for most investors — Paraguay wins this comparison decisively now.",
+    pop: { current: "3.5M", growth1990: "+11%", annual: "+0.3%/yr", tfr: 1.7, projection: "+2%" },
+    tourism: { visitors: "3.5M", recent: "-9%", longer: "-5%", score: 40, status: "At risk" },
+    property: { city1: "Montevideo", price1: 2834, city2: "Punta del Este", price2: 5200, yoy: "+2%", pricetier: "High ($2-5k)", trend: "Stable" },
+    ownership: { rating: "Open", urban: "Full freehold, equal rights", rural: "Full freehold; no nationality caps", restrictions: "One of the most open systems in South America" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "Guyana", flag: "🇬🇾", region: "Latin America",
+    tier: 3, trend: "↑", summary: "Institutional only — oil boom",
+    policy: "ExxonMobil-led offshore oil production making Guyana one of the world's fastest-growing economies per capita. Property prices surging but market driven by oil workers and local elites. Foreign land ownership requires Ministry approval, agricultural land restricted. Retail access is very thin. Not a retail play.",
+    pop: { current: "840k", growth1990: "+12%", annual: "+0.6%/yr", tfr: 2.4, projection: "+8–20%" },
+    tourism: { visitors: "280k", recent: "+8%", longer: "+12%", score: 44, status: "Steady" },
+    property: { city1: "Georgetown", price1: 1700, city2: "Linden", price2: 900, yoy: "+18%", pricetier: "Mid ($1-2k)", trend: "Surging" },
+    ownership: { rating: "Moderate", urban: "Permitted with registration", rural: "Non-residents restricted from agricultural land", restrictions: "Transport & Works Ministry approval needed; non-citizens cannot own agricultural land without residency" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "Honduras", flag: "🇭🇳", region: "Latin America",
+    tier: 4, trend: "→", summary: "Country-level pass",
+    policy: "Urban foreign property capped at 3,000m². Agricultural and border zone heavily restricted. Tourism declining. Bay Islands (Roatán) is the single exception with dive tourism niche. Requires deep local embeddedness. Country-level pass.",
+    pop: { current: "11.1M", growth1990: "+124%", annual: "+1.5%/yr", tfr: 2.4, projection: "+17%" },
+    tourism: { visitors: "1.8M", recent: "+4%", longer: "+16%", score: 38, status: "At risk" },
+    property: { city1: "Tegucigalpa", price1: 1000, city2: "San Pedro Sula", price2: 800, yoy: "+2%", pricetier: "Low (<$1k)", trend: "Flat" },
+    ownership: { rating: "Moderate", urban: "Foreigners can own; no residency required", rural: "Significant restrictions on rural/agricultural land", restrictions: "Urban max 3,000 m² for foreigners without residency; agricultural land heavily restricted; border zones closed" },
+    social: { tier: 2, note: "Similar to El Salvador. Unpretentious and open." }
+  },
+  {
+    name: "Bolivia", flag: "🇧🇴", region: "Latin America",
+    tier: 5, trend: "↓", summary: "Zero consideration",
+    policy: "State-owned land not available to foreigners. State has priority on land reform. Border zones closed. Foreign Economic Zones require congressional approval. Failed coup attempts 2024, ongoing political and economic crisis. Zero consideration.",
+    pop: { current: "12.5M", growth1990: "+87%", annual: "+1.4%/yr", tfr: 2.5, projection: "+13%" },
+    tourism: { visitors: "0.8M", recent: "-8%", longer: "-15%", score: 22, status: "Crisis" },
+    property: { city1: "La Paz", price1: 820, city2: "Santa Cruz", price2: 900, yoy: "-5%", pricetier: "Low (<$1k)", trend: "Declining" },
+    ownership: { rating: "Restricted", urban: "Permitted for urban property", rural: "State land prohibited; private rural highly regulated", restrictions: "Foreign ownership of state-offered land prohibited; extensive bureaucracy; land reform laws give state priority; border zones closed" },
+    social: { tier: 4, note: "Less visited = genuine excitement about foreigners. La Paz has surprising nightlife." }
+  },
+  {
+    name: "Nicaragua", flag: "🇳🇮", region: "Latin America",
+    tier: 5, trend: "↓", summary: "Expropriation baked into statute",
+    policy: "2025 Ley 1258 converted 15km from Honduras and Costa Rica borders to state property — expropriation baked into statute. Ortega government expropriating perceived opponents' assets. Tourism growth figure is statistical bounce off near-zero base. Do not be misled by the percentage. Zero allocation.",
+    pop: { current: "7.3M", growth1990: "+76%", annual: "+1.0%/yr", tfr: 2.2, projection: "+10%" },
+    tourism: { visitors: "1.9M", recent: "+6%", longer: "+142%", score: 36, status: "At risk" },
+    property: { city1: "Managua", price1: 800, city2: "Granada", price2: 950, yoy: "+1%", pricetier: "Low (<$1k)", trend: "Flat" },
+    ownership: { rating: "Mostly open", urban: "Full freehold; no residency required", rural: "Permitted outside restricted zones", restrictions: "2025 Ley 1258: 15 km from Honduras & Costa Rica borders now state property — risky for any buyer" },
+    social: { tier: 1, note: "Less touristy = more genuine. Locals aren't fatigued by foreigners." }
+  },
+  {
+    name: "Venezuela", flag: "🇻🇪", region: "Latin America",
+    tier: 5, trend: "↓", summary: "Zero consideration",
+    policy: "Expropriation powers active since 2001. Currency destroyed multiple times. No functioning real estate market for foreign investors. Humanitarian crisis ongoing. Zero consideration.",
+    pop: { current: "29.9M", growth1990: "+50%", annual: "+0.5%/yr", tfr: 2.3, projection: "+4%" },
+    tourism: { visitors: "0.35M", recent: "-15%", longer: "-60%", score: 12, status: "Crisis" },
+    property: { city1: "Caracas", price1: 650, city2: "Valencia", price2: 400, yoy: "-20%", pricetier: "Low (<$1k)", trend: "Crisis" },
+    ownership: { rating: "Moderate", urban: "Foreigners can generally own urban property", rural: "Venezuelan majority-owned partner required", restrictions: "State can expropriate at will (broad powers since 2001); rural land acquisition requires majority Venezuelan capital partner" },
+    social: { tier: 1, note: "Diaspora culture especially. Venezuelans abroad are incredibly tight but immediately inclusive." }
+  },
+  {
+    name: "Cuba", flag: "🇨🇺", region: "Caribbean",
+    tier: 5, trend: "→", summary: "Zero consideration",
+    policy: "All land state-owned. Foreign residential ownership legally prohibited. No private real estate market. No near-term scenario changes this. Zero consideration.",
+    pop: { current: "10.9M", growth1990: "+3%", annual: "-0.1%/yr", tfr: 1.5, projection: "-3%" },
+    tourism: { visitors: "2.1M", recent: "-20%", longer: "-50%", score: 10, status: "Crisis" },
+    property: { city1: "Havana", price1: 1200, city2: "Trinidad", price2: 700, yoy: "-15%", pricetier: "Mid ($1-2k)", trend: "Declining" },
+    ownership: { rating: "Prohibited", urban: "Foreigners cannot own residential property", rural: "All land state-owned", restrictions: "State owns all property; no private real estate market for foreigners; limited lease arrangements for diplomatic use only" },
+    social: { tier: 1, note: "Genuine curiosity about outsiders, social life is communal by necessity." }
+  },
+  {
+    name: "Haiti", flag: "🇭🇹", region: "Caribbean",
+    tier: 5, trend: "↓", summary: "Zero consideration",
+    policy: "Title system dysfunctional. Land records incomplete and destroyed. Gang territorial control makes physical access and inspection impossible across large parts of the country. Zero consideration.",
+    pop: { current: "12.5M", growth1990: "+78%", annual: "+1.2%/yr", tfr: 2.8, projection: "+13%" },
+    tourism: { visitors: "0.05M", recent: "-45%", longer: "-85%", score: 4, status: "Crisis" },
+    property: { city1: "Port-au-Prince", price1: 350, city2: "Cap-Haïtien", price2: 300, yoy: "-30%", pricetier: "Low (<$1k)", trend: "Crisis" },
+    ownership: { rating: "Restricted", urban: "Technically permitted but practically very difficult", rural: "Foreigners cannot own agricultural land", restrictions: "Law allows foreign urban ownership but title system is dysfunctional; most transactions unreliable; agricultural land de facto closed" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "Suriname", flag: "🇸🇷", region: "Latin America",
+    tier: 4, trend: "→", summary: "Leasehold structure makes uninvestable",
+    policy: "40-year erfpacht (perpetual leasehold) — not freehold. State technically owns most land. Lease is renewable in theory but not guaranteed. Guyana oil adjacency creates speculative upside but leasehold structure makes it uninvestable for serious portfolio.",
+    pop: { current: "650k", growth1990: "+58%", annual: "+0.8%/yr", tfr: 2.4, projection: "+8%" },
+    tourism: { visitors: "300k", recent: "+5%", longer: "+8%", score: 45, status: "Steady" },
+    property: { city1: "Paramaribo", price1: 850, city2: "Nieuw Nickerie", price2: 450, yoy: "+4%", pricetier: "Low (<$1k)", trend: "Rising" },
+    ownership: { rating: "Moderate", urban: "Complex; mainly long-term leases (erfpacht)", rural: "State owns most land; foreigners get long-term leases", restrictions: "Most land technically state-owned; foreigners receive 40-year erfpacht (perpetual lease) rather than freehold title" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "St. Vincent", flag: "🇻🇨", region: "Caribbean",
+    tier: 4, trend: "↓", summary: "Small, illiquid, declining",
+    policy: "Alien Landholding License required from cabinet — approval not guaranteed. Negative population growth (-10%), declining tourism. Small, illiquid, structurally declining. Pass.",
+    pop: { current: "98k", growth1990: "-11%", annual: "-0.4%/yr", tfr: 1.8, projection: "-5%" },
+    tourism: { visitors: "90k", recent: "+3%", longer: "-20%", score: 30, status: "At risk" },
+    property: { city1: "Kingstown", price1: 1200, city2: "Bequia", price2: 2000, yoy: "0%", pricetier: "Mid ($1-2k)", trend: "Flat" },
+    ownership: { rating: "Moderate", urban: "Alien Landholding License required", rural: "Same license required; significant fee", restrictions: "Must obtain Alien Landholding License from cabinet; approval not guaranteed; stamp duties are high" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "Bahamas", flag: "🇧🇸", region: "Caribbean",
+    tier: 2, trend: "→", summary: "Wealth preservation, not growth",
+    policy: "No income tax, no CGT, no inheritance tax. Full freehold for foreigners (permit for undeveloped land over 5 acres). USD-denominated market. 35 minutes from Miami. Hurricane exposure and near-total US tourist dependency are the primary risks. Abaco still recovering from Dorian. Wealth preservation vehicle, not a growth play.",
+    pop: { current: "410k", growth1990: "+57%", annual: "+1.0%/yr", tfr: 1.8, projection: "+4%" },
+    tourism: { visitors: "1.7M", recent: "+8%", longer: "+15%", score: 66, status: "Steady" },
+    property: { city1: "Nassau", price1: 4800, city2: "Freeport", price2: 2200, yoy: "+5%", pricetier: "Premium ($5k+)", trend: "Rising" },
+    ownership: { rating: "Moderate", urban: "Open; permit for undeveloped land >5 acres", rural: "Permit required for any undeveloped land", restrictions: "International Persons Landholding Act: permit for plots >5 acres or intended for development; annual fee applies" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "Jamaica", flag: "🇯🇲", region: "Caribbean",
+    tier: 2, trend: "→", summary: "Underrated Caribbean accessibility",
+    policy: "Full freehold, no restrictions on foreign ownership. STR market in Montego Bay/Ocho Rios active and largely unregulated. USD-denominated in tourist areas. Main risks: crime outside tourist zones, administrative friction in property registration. Underrated ownership accessibility for a Caribbean island.",
+    pop: { current: "2.8M", growth1990: "+15%", annual: "+0.4%/yr", tfr: 1.4, projection: "+3%" },
+    tourism: { visitors: "4.0M", recent: "+5%", longer: "+22%", score: 70, status: "Growing" },
+    property: { city1: "Kingston", price1: 1900, city2: "Montego Bay", price2: 2400, yoy: "+6%", pricetier: "Mid ($1-2k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold for foreigners", rural: "Full freehold permitted", restrictions: "No nationality-based restrictions; common-law title system" },
+    social: { tier: 2, note: "If you show respect and aren't stiff, integration is fast and the social life is electric." }
+  },
+  {
+    name: "Puerto Rico", flag: "🇵🇷", region: "Caribbean",
+    tier: 3, trend: "→", summary: "US persons only — lifestyle play",
+    policy: "Act 60 tax benefits (0% CGT, 4% corporate) are exclusively for US citizens/residents establishing bona fide residency. Zero tax advantage for Australians — standard US non-resident alien withholding applies. Lifestyle play only from an Australian perspective.",
+    pop: { current: "3.2M", growth1990: "-9%", annual: "-0.3%/yr", tfr: 1.3, projection: "-4%" },
+    tourism: { visitors: "5.5M", recent: "+8%", longer: "+25%", score: 64, status: "Growing" },
+    property: { city1: "San Juan", price1: 2400, city2: "Ponce", price2: 1300, yoy: "+5%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold (US territorial law)", rural: "Full freehold permitted", restrictions: "No restrictions for foreign nationals" },
+    social: { tier: 1, note: "US cultural familiarity + Latin warmth = easiest integration possible." }
+  },
+
+  // SOUTHEAST ASIA
+  {
+    name: "Malaysia", flag: "🇲🇾", region: "Southeast Asia",
+    tier: 1, trend: "→", summary: "Genuine freehold in foreign name",
+    policy: "Only country in SE Asia allowing genuine freehold ownership in foreign name (above RM1M threshold in major states). MM2H programme relaunched 2023 (higher thresholds: RM1M fixed deposit, RM40k/month offshore income). KL yields 4–6%, Penang Georgetown has heritage STR fundamentals. No CGT on long-term residential. Fundamentally different ownership environment from every other SE Asian country.",
+    pop: { current: "34.5M", growth1990: "+96%", annual: "+1.6%/yr", tfr: 1.8, projection: "+9%" },
+    tourism: { visitors: "29.1M", recent: "+12%", longer: "+18%", score: 78, status: "Growing" },
+    property: { city1: "Kuala Lumpur", price1: 2400, city2: "Penang", price2: 1800, yoy: "+4%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "Full freehold above RM1M threshold", rural: "Permitted with state approval", restrictions: "Minimum purchase threshold varies by state; Malay Reserve land restricted" },
+    social: { tier: 5, note: "KL has a diverse scene. Varies heavily by ethnicity and neighborhood." }
+  },
+  {
+    name: "Thailand", flag: "🇹🇭", region: "Southeast Asia",
+    tier: 3, trend: "→", summary: "Operator play only — no land",
+    policy: "Cannot own land under any circumstances. Options: 30-year leasehold (renewal not legally guaranteed), condo freehold (if 49% foreign quota not reached). Elite Visa now $30k+ for 20-year membership. LTR Digital Nomad visa launched 2022, low uptake due to bureaucracy. Pure STR operator play in Chiang Mai — no ownership. Policy reform on foreign land ownership has been floated and shelved for decades.",
+    pop: { current: "71.7M", growth1990: "+30%", annual: "+0.4%/yr", tfr: 1.3, projection: "+2%" },
+    tourism: { visitors: "35.0M", recent: "+25%", longer: "+15%", score: 84, status: "Boom" },
+    property: { city1: "Bangkok", price1: 2900, city2: "Chiang Mai", price2: 1400, yoy: "+3%", pricetier: "High ($2-5k)", trend: "Stable" },
+    ownership: { rating: "Restricted", urban: "Condo freehold (49% foreign cap); no land ownership", rural: "No foreign land ownership", restrictions: "Foreigners cannot own land. Only options: 30-year leasehold (renewal not guaranteed) or condo unit freehold within 49% per-building foreign quota" },
+    social: { tier: 3, note: "Surface warmth is famous but genuine group integration happens if you step outside tourist bars. Chiang Mai especially." }
+  },
+  {
+    name: "Vietnam", flag: "🇻🇳", region: "Southeast Asia",
+    tier: 3, trend: "↑", summary: "Leasehold-only growth story",
+    policy: "Land constitutionally owned by the state. Foreigners can buy apartment units on 50-year leasehold (renewable). 2023–2024 Land Law and Housing Law revised expanded foreign apartment ownership to 30% per building with improved legal clarity. Economy growing 6–7% annually on China+1 manufacturing. Exit risk remains — leasehold structure constrains liquidity.",
+    pop: { current: "100.6M", growth1990: "+50%", annual: "+0.9%/yr", tfr: 1.9, projection: "+7%" },
+    tourism: { visitors: "17.6M", recent: "+39%", longer: "+10%", score: 79, status: "Boom" },
+    property: { city1: "Ho Chi Minh", price1: 3200, city2: "Hanoi", price2: 2400, yoy: "+8%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Restricted", urban: "50-year apartment leasehold (renewable); 30% per building cap", rural: "All land state-owned", restrictions: "Constitution: all land state-owned. Foreigners limited to apartment leasehold. No villa or land ownership" },
+    social: { tier: 3, note: "Young urban Vietnamese (Hanoi/HCMC) are very curious and open. Language is more of a barrier." }
+  },
+  {
+    name: "Indonesia", flag: "🇮🇩", region: "Southeast Asia",
+    tier: 3, trend: "↓", summary: "High returns, high execution risk",
+    policy: "No freehold land ownership for foreigners. Hak Pakai (30-year renewable Right to Use) is the legal route. Nominee structures widely practiced but illegal and periodically cracked down on. 2023 Second Home Visa: $130k deposit or property purchase of equivalent value for 5–10 year stay. Bali Canggu/Seminyak now oversupplied. Uluwatu and parts of Ubud still have runway. High returns, high execution risk.",
+    pop: { current: "278.5M", growth1990: "+54%", annual: "+1.0%/yr", tfr: 2.1, projection: "+8%" },
+    tourism: { visitors: "11.7M", recent: "+22%", longer: "+8%", score: 73, status: "Growing" },
+    property: { city1: "Jakarta", price1: 2200, city2: "Bali", price2: 2800, yoy: "+6%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Restricted", urban: "Hak Pakai 30yr right-to-use", rural: "No freehold; Hak Pakai available for some", restrictions: "No freehold land ownership for foreigners. Nominee structures common but illegal. 2023 Second Home Visa: $130k deposit/property equivalent" },
+    social: { tier: 3, note: "Bali/Jakarta young crowd. Very group-oriented culture, foreigners welcomed in." }
+  },
+  {
+    name: "Laos", flag: "🇱🇦", region: "Southeast Asia",
+    tier: 4, trend: "↓", summary: "No investment case",
+    policy: "30-year concession leases only. Country is in serious debt crisis (IMF engaged), kip depreciated dramatically, becoming Chinese economic dependency via BRI. No investment case.",
+    pop: { current: "7.7M", growth1990: "+82%", annual: "+1.4%/yr", tfr: 2.4, projection: "+10%" },
+    tourism: { visitors: "3.4M", recent: "+20%", longer: "+12%", score: 50, status: "Steady" },
+    property: { city1: "Vientiane", price1: 1100, city2: "Luang Prabang", price2: 900, yoy: "-3%", pricetier: "Low (<$1k)", trend: "Flat" },
+    ownership: { rating: "Restricted", urban: "30-year concession lease only", rural: "No foreign ownership", restrictions: "Only 30-year concession leases available. Severe debt crisis, IMF engaged" },
+    social: { tier: 5, note: "Lovely people, very gentle culture, but social integration is slow and quiet." }
+  },
+  {
+    name: "Philippines", flag: "🇵🇭", region: "Southeast Asia",
+    tier: 4, trend: "→", summary: "Constitutional ownership ban",
+    policy: "Constitution prohibits foreign land ownership outright. Condos: foreign ownership capped at 40% per building. Land lease up to 50 years plus one 25-year renewal. SRRV retirement visa with $20k non-withdrawable bank deposit. STR markets recovering in Palawan/Siargao/Cebu but no title security. Ownership restriction is the permanent structural problem.",
+    pop: { current: "117.0M", growth1990: "+88%", annual: "+1.5%/yr", tfr: 2.7, projection: "+12%" },
+    tourism: { visitors: "5.9M", recent: "+10%", longer: "-3%", score: 58, status: "Steady" },
+    property: { city1: "Manila", price1: 3300, city2: "Cebu", price2: 2200, yoy: "+5%", pricetier: "High ($2-5k)", trend: "Stable" },
+    ownership: { rating: "Restricted", urban: "Condo only (40% per-building cap)", rural: "No foreign land ownership", restrictions: "Constitution prohibits foreign land ownership. Land lease up to 50 years plus one 25-year renewal" },
+    social: { tier: 1, note: "Fiesta culture. You will be adopted almost aggressively. English fluency makes it seamless." }
+  },
+  {
+    name: "Nepal", flag: "🇳🇵", region: "Southeast Asia",
+    tier: 5, trend: "→", summary: "No investment case",
+    policy: "Foreigners cannot own land. Leasehold only. Minimal STR infrastructure outside trekking corridor. No investment case.",
+    pop: { current: "30.5M", growth1990: "+57%", annual: "+0.8%/yr", tfr: 1.8, projection: "+5%" },
+    tourism: { visitors: "1.0M", recent: "+15%", longer: "+8%", score: 42, status: "Steady" },
+    property: { city1: "Kathmandu", price1: 1100, city2: "Pokhara", price2: 700, yoy: "+2%", pricetier: "Low (<$1k)", trend: "Flat" },
+    ownership: { rating: "Prohibited", urban: "No foreign land ownership", rural: "No foreign land ownership", restrictions: "Foreigners cannot own land. Leasehold only" },
+    social: { tier: 3, note: "Trekking culture creates instant bonds. Kathmandu is surprisingly socially open." }
+  },
+  {
+    name: "Fiji", flag: "🇫🇯", region: "Southeast Asia",
+    tier: 4, trend: "→", summary: "Restricted access",
+    policy: "Foreign ownership requires government consent. Most land is iTaukei communal land on leasehold. Small, illiquid, cyclone-exposed. Very restricted access.",
+    pop: { current: "950k", growth1990: "+30%", annual: "+0.5%/yr", tfr: 2.4, projection: "+5%" },
+    tourism: { visitors: "0.95M", recent: "+5%", longer: "+10%", score: 52, status: "Steady" },
+    property: { city1: "Suva", price1: 1600, city2: "Nadi", price2: 2200, yoy: "+4%", pricetier: "Mid ($1-2k)", trend: "Stable" },
+    ownership: { rating: "Restricted", urban: "Government consent required", rural: "iTaukei communal land — leasehold only", restrictions: "Most land is iTaukei communal land. Foreign ownership requires government consent" },
+    social: { tier: 5, note: "Warm as a culture but social life is quieter and more family-oriented." }
+  },
+  {
+    name: "Sri Lanka", flag: "🇱🇰", region: "Southeast Asia",
+    tier: 4, trend: "→", summary: "Punitive 100% stamp duty",
+    policy: "100% stamp duty on foreign property purchases (doubled 2022). Near-sovereign-default in 2022, IMF programme ongoing. New president Dissanayake (elected Sept 2024) stabilising macro. Punitive stamp duty is a structural deterrent — effectively doubles the purchase cost. Lifestyle base viable; property investment not.",
+    pop: { current: "21.9M", growth1990: "+27%", annual: "+0.4%/yr", tfr: 2.0, projection: "+3%" },
+    tourism: { visitors: "2.0M", recent: "+38%", longer: "-12%", score: 56, status: "Steady" },
+    property: { city1: "Colombo", price1: 2100, city2: "Galle", price2: 1500, yoy: "+1%", pricetier: "High ($2-5k)", trend: "Flat" },
+    ownership: { rating: "Moderate", urban: "Permitted but 100% stamp duty", rural: "Restrictions on agricultural land", restrictions: "100% stamp duty on foreign property purchases (doubled 2022) effectively doubles cost" },
+    social: { tier: 5, note: "Colombo young crowd is opening up but still fairly reserved with new foreigners." }
+  },
+  {
+    name: "Taiwan", flag: "🇹🇼", region: "Southeast Asia",
+    tier: 2, trend: "→", summary: "Excellent — with geopolitical asterisk",
+    policy: "Freehold ownership permitted for Australians (reciprocity basis, agricultural land excluded). High rule-of-law market, excellent governance. The single variable: cross-strait military risk with China. Priced in by institutional investors but not eliminated. Lifestyle and STR excellent; long-term capital preservation carries geopolitical premium.",
+    pop: { current: "23.4M", growth1990: "+15%", annual: "+0.2%/yr", tfr: 1.1, projection: "+1%" },
+    tourism: { visitors: "8.5M", recent: "+30%", longer: "-10%", score: 72, status: "Growing" },
+    property: { city1: "Taipei", price1: 7800, city2: "Kaohsiung", price2: 2900, yoy: "+5%", pricetier: "Premium ($5k+)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "Full freehold on reciprocity (Australians eligible)", rural: "Agricultural land excluded for foreigners", restrictions: "Freehold by reciprocity for Australians. Agricultural land excluded. Geopolitical risk premium applies" },
+    social: { tier: 4, note: "Reserved initially but English-speaking young Taiwanese are genuinely curious and welcoming." }
+  },
+
+  // EASTERN EUROPE
+  {
+    name: "Albania", flag: "🇦🇱", region: "Eastern Europe",
+    tier: 1, trend: "↑", summary: "Last underpriced Adriatic",
+    policy: "Last genuinely underpriced Adriatic coastal market. €800–1,500/m² coastal vs €5,000+ in Croatia. 15–25% annual price appreciation in EUR since 2022. Foreigners own freely. EU accession negotiations active (ahead of Serbia on some metrics). Tourism tripled 2019–2023. No income tax on rental below threshold. 15% CGT. Australian passport visa-free. Overflow thesis playing out in real time.",
+    pop: { current: "2.7M", growth1990: "-19%", annual: "-0.6%/yr", tfr: 1.3, projection: "-5%" },
+    tourism: { visitors: "11.7M", recent: "+57%", longer: "+218%", score: 95, status: "Boom" },
+    property: { city1: "Tirana", price1: 1700, city2: "Sarandë", price2: 1300, yoy: "+18%", pricetier: "Mid ($1-2k)", trend: "Surging" },
+    ownership: { rating: "Open", urban: "Full freehold, equal rights", rural: "Full freehold permitted", restrictions: "Visa-free for Australians; no major restrictions" },
+    social: { tier: 3, note: "Besa hospitality culture is serious. Young Albanians abroad especially." }
+  },
+  {
+    name: "Serbia", flag: "🇷🇸", region: "Eastern Europe",
+    tier: 1, trend: "→", summary: "Russian-EU crossroads play",
+    policy: "Full freehold for Australians (reciprocity covered). Belgrade prices up strongly since 2020 on Russian capital inflows and nomad demand. Rental yields 5–7%. No CGT if held 10+ years. STR market active and relatively unregulated vs Western Europe. EU candidate with slow but real accession trajectory. Russian-EU crossroads creates dual capital flow benefit.",
+    pop: { current: "6.6M", growth1990: "-13%", annual: "-0.4%/yr", tfr: 1.5, projection: "-4%" },
+    tourism: { visitors: "1.9M", recent: "+12%", longer: "+45%", score: 68, status: "Growing" },
+    property: { city1: "Belgrade", price1: 2700, city2: "Novi Sad", price2: 1700, yoy: "+10%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "Full freehold by reciprocity", rural: "Restrictions on agricultural land", restrictions: "Reciprocity-based for Australians. No CGT after 10 years" },
+    social: { tier: 3, note: "Belgrade nightlife is world class and locals are proud to show it off to foreigners." }
+  },
+  {
+    name: "Montenegro", flag: "🇲🇪", region: "Eastern Europe",
+    tier: 1, trend: "↑", summary: "Best Balkan CBI play",
+    policy: "NATO member, EU candidate. CBI programme: €250k in less developed area + €200k government donation, or €450k+ in approved coastal development. Bay of Kotor and Budva prices rising. No CGT for individuals. Flat 9% personal income tax. Most compelling CBI play in the Balkans for citizenship pathway.",
+    pop: { current: "620k", growth1990: "+1%", annual: "0.0%/yr", tfr: 1.7, projection: "0%" },
+    tourism: { visitors: "2.6M", recent: "+15%", longer: "+30%", score: 75, status: "Growing" },
+    property: { city1: "Podgorica", price1: 1800, city2: "Kotor", price2: 3200, yoy: "+8%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold, equal rights", rural: "Full freehold permitted", restrictions: "No CGT for individuals; flat 9% income tax; CBI programme active" },
+    social: { tier: 3, note: "Small country, everyone knows everyone, foreigner gets folded in easily." }
+  },
+  {
+    name: "Georgia", flag: "🇬🇪", region: "Eastern Europe",
+    tier: 3, trend: "↓", summary: "Was T1 — democratic backslide",
+    policy: "Tax advantages structurally intact: 1% income tax on foreign-sourced income under 183 days, no CGT on property sales, full freehold for foreigners, low prices. But 2024 foreign agents law (Russian-model legislation) triggered mass protests and EU accession uncertainty. October 2024 elections accused of fraud. Democratic backslide is now the defining story. Risk premium has materially increased. Was Tier 1 two years ago.",
+    pop: { current: "3.7M", growth1990: "-32%", annual: "-1.0%/yr", tfr: 2.0, projection: "-3%" },
+    tourism: { visitors: "7.8M", recent: "+8%", longer: "+18%", score: 76, status: "Growing" },
+    property: { city1: "Tbilisi", price1: 1500, city2: "Batumi", price2: 1300, yoy: "+5%", pricetier: "Mid ($1-2k)", trend: "Stable" },
+    ownership: { rating: "Open", urban: "Full freehold", rural: "Restrictions on agricultural land", restrictions: "1% income tax on foreign-sourced income under 183 days. No CGT on property" },
+    social: { tier: 2, note: "Underrated gem. Supra (feast) culture means you will literally be pulled off the street and fed and toasted." }
+  },
+  {
+    name: "Bosnia", flag: "🇧🇦", region: "Eastern Europe",
+    tier: 3, trend: "→", summary: "Niche cultural play",
+    policy: "Complex three-entity political structure (Dayton Agreement). EU accession far slower than other Western Balkans. Sarajevo prices low (€1,000–2,000/m²), no CGT after 2 years, foreigners can own freely. Cultural play and early positioning rather than strong fundamentals. Niche.",
+    pop: { current: "3.2M", growth1990: "-26%", annual: "-0.8%/yr", tfr: 1.4, projection: "-5%" },
+    tourism: { visitors: "1.5M", recent: "+10%", longer: "+25%", score: 60, status: "Growing" },
+    property: { city1: "Sarajevo", price1: 1600, city2: "Banja Luka", price2: 1100, yoy: "+4%", pricetier: "Mid ($1-2k)", trend: "Stable" },
+    ownership: { rating: "Open", urban: "Full freehold by reciprocity", rural: "Permitted with conditions", restrictions: "No CGT after 2 years. Three-entity political structure adds complexity" },
+    social: { tier: 3, note: "Sarajevo has an incredible café culture and locals are genuinely curious." }
+  },
+  {
+    name: "Armenia", flag: "🇦🇲", region: "Eastern Europe",
+    tier: 3, trend: "→", summary: "EU convergence play",
+    policy: "Lost Nagorno-Karabakh entirely in 2023, triggering geopolitical realignment toward EU/US. Russian/Iranian expat wave 2022–2023 bid up Yerevan prices — that wave partially receded. Foreigners own freely, flat 20% income tax, improving infrastructure. EU partnership deepening. Convergence play if political direction holds.",
+    pop: { current: "2.8M", growth1990: "-19%", annual: "-0.6%/yr", tfr: 1.6, projection: "-3%" },
+    tourism: { visitors: "2.4M", recent: "+12%", longer: "+50%", score: 64, status: "Growing" },
+    property: { city1: "Yerevan", price1: 1700, city2: "Gyumri", price2: 600, yoy: "+3%", pricetier: "Mid ($1-2k)", trend: "Stable" },
+    ownership: { rating: "Open", urban: "Full freehold for foreigners", rural: "Permitted", restrictions: "Flat 20% income tax. No major foreign ownership restrictions" },
+    social: { tier: 3, note: "Diaspora mentality creates curiosity. Yerevan nightlife is underrated." }
+  },
+  {
+    name: "Moldova", flag: "🇲🇩", region: "Eastern Europe",
+    tier: 3, trend: "↑", summary: "EU accession tailwind",
+    policy: "EU candidate status granted 2022. Chisinau property €500–800/m², foreigners own freely. Gagauzia pro-Russian region creates internal political tension. Very small market, thin liquidity. EU accession is a structural decade-long tailwind.",
+    pop: { current: "2.5M", growth1990: "-43%", annual: "-1.5%/yr", tfr: 1.7, projection: "-8%" },
+    tourism: { visitors: "0.18M", recent: "+15%", longer: "+30%", score: 38, status: "At risk" },
+    property: { city1: "Chisinau", price1: 750, city2: "Bălți", price2: 450, yoy: "+8%", pricetier: "Low (<$1k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold for foreigners", rural: "Restrictions on agricultural land", restrictions: "EU candidate status. Very small market, thin liquidity" },
+    social: { tier: 3, note: "Foreigners are rare enough to be exciting. Integration happens fast." }
+  },
+  {
+    name: "Ukraine", flag: "🇺🇦", region: "Eastern Europe",
+    tier: 5, trend: "→", summary: "War — future thesis only",
+    policy: "War with Russia ongoing as of April 2026. Zero current investment consideration. Post-war reconstruction thesis will be one of the most significant in modern history — but that's a future thesis, not a current one.",
+    pop: { current: "33.0M", growth1990: "-36%", annual: "-1.2%/yr", tfr: 1.2, projection: "-10%" },
+    tourism: { visitors: "0.3M", recent: "-90%", longer: "-95%", score: 8, status: "Crisis" },
+    property: { city1: "Kyiv", price1: 1400, city2: "Lviv", price2: 1100, yoy: "-15%", pricetier: "Mid ($1-2k)", trend: "Crisis" },
+    ownership: { rating: "Restricted", urban: "Wartime restrictions", rural: "Foreigners cannot own agricultural land", restrictions: "Active war zone. Wartime martial law constraints" },
+    social: { tier: 3, note: "(Pre-war) Kyiv had one of the most open young social scenes in Europe." }
+  },
+
+  // SOUTHERN EUROPE
+  {
+    name: "Italy", flag: "🇮🇹", region: "Southern Europe",
+    tier: 1, trend: "→", summary: "Best European tax residency",
+    policy: "€100k flat annual tax for new residents regardless of foreign income — still intact, attracting significant HNW migration. 7% flat tax for retirees in southern municipalities under 20,000 people. Fully open foreign ownership. Southern Italy (Puglia, Calabria, Sicily) underpriced vs equivalent northern Italy or Spain. Most compelling tax residency option in Europe for passive income investors.",
+    pop: { current: "58.7M", growth1990: "+3%", annual: "+0.1%/yr", tfr: 1.2, projection: "-3%" },
+    tourism: { visitors: "57.0M", recent: "+5%", longer: "+12%", score: 82, status: "Boom" },
+    property: { city1: "Milan", price1: 5400, city2: "Rome", price2: 4200, yoy: "+3%", pricetier: "Premium ($5k+)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold, equal rights", rural: "Full freehold permitted", restrictions: "€100k flat tax for new HNW residents; 7% flat tax for retirees in qualifying south" },
+    social: { tier: 3, note: "Southern Italy especially. Naples, Sicily = immediate family vibes." }
+  },
+  {
+    name: "Greece", flag: "🇬🇷", region: "Southern Europe",
+    tier: 2, trend: "→", summary: "STR caps tightening",
+    policy: "Golden Visa threshold raised to €800k in prime areas (Attica, Mykonos, Santorini), €400k elsewhere (2024). Athens STR cap: 60 days/year if owning multiple properties, expanding to islands. 7% flat income tax for foreign retirees in qualifying regions. Property yields 4–6% in Athens. Peloponnese and Epirus undervalued outside obvious tourist zones.",
+    pop: { current: "10.3M", growth1990: "+2%", annual: "+0.1%/yr", tfr: 1.4, projection: "-3%" },
+    tourism: { visitors: "33.0M", recent: "+8%", longer: "+15%", score: 79, status: "Growing" },
+    property: { city1: "Athens", price1: 2900, city2: "Thessaloniki", price2: 1900, yoy: "+9%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold, equal rights", rural: "Full freehold permitted", restrictions: "Golden Visa €400k–€800k. STR caps tightening. 7% flat tax for retirees in qualifying regions" },
+    social: { tier: 3, note: "Island social culture is very open. Athens bar scene surprisingly inclusive." }
+  },
+  {
+    name: "Portugal", flag: "🇵🇹", region: "Southern Europe",
+    tier: 3, trend: "↓", summary: "Visa thesis weakened",
+    policy: "Real estate Golden Visa route abolished October 2023. NHR 10-year foreign income exemption replaced with narrower incentive for qualified workers (2024 reform). Lisbon and Porto at €4,000–7,000/m². Algarve €3,000–6,000/m². STR market still functional but visa incentive largely gone. Investment thesis materially weakened.",
+    pop: { current: "10.4M", growth1990: "+5%", annual: "+0.1%/yr", tfr: 1.4, projection: "-2%" },
+    tourism: { visitors: "30.0M", recent: "+10%", longer: "+22%", score: 80, status: "Growing" },
+    property: { city1: "Lisbon", price1: 5400, city2: "Porto", price2: 4100, yoy: "+4%", pricetier: "Premium ($5k+)", trend: "Stable" },
+    ownership: { rating: "Open", urban: "Full freehold, equal rights", rural: "Full freehold permitted", restrictions: "Real estate Golden Visa abolished Oct 2023. NHR replaced with narrower 2024 regime" },
+    social: { tier: 3, note: "Lisbon especially. Slower to open than Spain but genuinely warm once in." }
+  },
+  {
+    name: "Spain", flag: "🇪🇸", region: "Southern Europe",
+    tier: 4, trend: "↓↓", summary: "Hostile to new STR investors",
+    policy: "Golden Visa abolished April 2025. Anti-tourism political movement actively restricting STR licensing — Barcelona has effectively ended new licences in central districts, Valencia and Balearics tightening. Existing licences more valuable due to supply restriction. New entry into major Spanish city STR now very difficult. Policy direction actively hostile to new foreign STR investors. Lifestyle hold only.",
+    pop: { current: "48.6M", growth1990: "+25%", annual: "+0.6%/yr", tfr: 1.2, projection: "+1%" },
+    tourism: { visitors: "85.0M", recent: "+13%", longer: "+24%", score: 88, status: "Boom" },
+    property: { city1: "Madrid", price1: 4700, city2: "Barcelona", price2: 5100, yoy: "+8%", pricetier: "Premium ($5k+)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold, equal rights", rural: "Full freehold permitted", restrictions: "Golden Visa abolished April 2025. STR licensing actively restricted in Barcelona, Valencia, Balearics" },
+    social: { tier: 3, note: "Madrid/Barcelona nightlife is very inclusive once you're past the initial cool exterior." }
+  },
+
+  // AFRICA & MIDDLE EAST
+  {
+    name: "Morocco", flag: "🇲🇦", region: "Africa & ME",
+    tier: 2, trend: "↑", summary: "EU-proximate Africa play",
+    policy: "Free freehold for foreigners (urban residential and commercial). Dirham not freely convertible but rental income repatriation is navigable for registered investments. Marrakech riad STR market well-established with strong European demand. Morocco's African Union pivot and EU proximity make it a growing long-term position. Growing case for Africa-curious investors wanting European market proximity.",
+    pop: { current: "37.5M", growth1990: "+50%", annual: "+0.9%/yr", tfr: 2.3, projection: "+8%" },
+    tourism: { visitors: "17.4M", recent: "+35%", longer: "+45%", score: 82, status: "Boom" },
+    property: { city1: "Casablanca", price1: 1700, city2: "Marrakech", price2: 1500, yoy: "+5%", pricetier: "Mid ($1-2k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold for foreigners", rural: "Agricultural land restricted", restrictions: "Dirham not freely convertible; rental income repatriation navigable for registered investments" },
+    social: { tier: 4, note: "Urban young crowd (Casablanca, Rabat) is open, especially with English." }
+  },
+  {
+    name: "Ghana", flag: "🇬🇭", region: "Africa & ME",
+    tier: 2, trend: "→", summary: "Most accessible African market",
+    policy: "Common law system, English language, democratic governance. Most legally straightforward African country for foreign property buyers. Prime Accra yields 6–10%. Cedi depreciation against USD compresses entry costs. IMF programme 2023 stabilising macro.",
+    pop: { current: "34.5M", growth1990: "+115%", annual: "+1.7%/yr", tfr: 3.2, projection: "+18%" },
+    tourism: { visitors: "1.1M", recent: "+18%", longer: "+25%", score: 58, status: "Steady" },
+    property: { city1: "Accra", price1: 1800, city2: "Kumasi", price2: 900, yoy: "+8%", pricetier: "Mid ($1-2k)", trend: "Rising" },
+    ownership: { rating: "Mostly open", urban: "99-year leasehold (effectively freehold)", rural: "Subject to traditional land tenure", restrictions: "Common law system. Maximum 50-year leases for non-citizens (renewable). Practical equivalent to freehold" },
+    social: { tier: 4, note: "Accra social scene, especially among the educated young crowd, is incredibly warm." }
+  },
+  {
+    name: "Kenya", flag: "🇰🇪", region: "Africa & ME",
+    tier: 2, trend: "→", summary: "SSA tech & finance hub",
+    policy: "Foreign ownership via leasehold under Land Act. Nairobi is sub-Saharan Africa's tech and financial services hub. STR market established in Karen, Westlands, Gigiri. Most institutionally mature sub-Saharan market outside South Africa.",
+    pop: { current: "55.0M", growth1990: "+128%", annual: "+1.9%/yr", tfr: 3.3, projection: "+20%" },
+    tourism: { visitors: "2.5M", recent: "+32%", longer: "+45%", score: 70, status: "Growing" },
+    property: { city1: "Nairobi", price1: 1400, city2: "Mombasa", price2: 1100, yoy: "+5%", pricetier: "Mid ($1-2k)", trend: "Stable" },
+    ownership: { rating: "Mostly open", urban: "99-year leasehold for foreigners", rural: "Restrictions on agricultural land", restrictions: "Land Act: foreigners limited to 99-year leasehold (renewable). Effective freehold equivalence" },
+    social: { tier: 4, note: "Nairobi has a vibrant, outward-looking social scene." }
+  },
+  {
+    name: "Turkey", flag: "🇹🇷", region: "Africa & ME",
+    tier: 3, trend: "→", summary: "CBI play, not investment",
+    policy: "CBI programme: $400k minimum purchase for citizenship (~110 countries visa-free). Most transactions USD-denominated providing a partial floor. But lira down over 90% against USD since 2018. Citizenship product is real; investment product carries serious currency and institutional risk. Treat as citizenship purchase, not property investment.",
+    pop: { current: "85.4M", growth1990: "+57%", annual: "+1.0%/yr", tfr: 1.7, projection: "+6%" },
+    tourism: { visitors: "62.0M", recent: "+10%", longer: "+45%", score: 86, status: "Boom" },
+    property: { city1: "Istanbul", price1: 2800, city2: "Antalya", price2: 1900, yoy: "+15%", pricetier: "High ($2-5k)", trend: "Rising" },
+    ownership: { rating: "Open", urban: "Full freehold; CBI threshold $400k", rural: "Some agricultural restrictions", restrictions: "CBI: $400k minimum purchase for citizenship. ~110 countries visa-free with Turkish passport" },
+    social: { tier: 4, note: "Istanbul young crowd is cosmopolitan and socially open." }
+  },
+  {
+    name: "Iran", flag: "🇮🇷", region: "Africa & ME",
+    tier: 5, trend: "→", summary: "Operationally impossible",
+    policy: "SWIFT excluded, US sanctions active, no accessible banking for Western investors, Australian travel warning in effect. Operationally impossible regardless of how hospitable the population is.",
+    pop: { current: "89.5M", growth1990: "+59%", annual: "+1.0%/yr", tfr: 1.7, projection: "+6%" },
+    tourism: { visitors: "4.5M", recent: "-15%", longer: "-30%", score: 18, status: "Crisis" },
+    property: { city1: "Tehran", price1: 1900, city2: "Isfahan", price2: 800, yoy: "-10%", pricetier: "Mid ($1-2k)", trend: "Volatile" },
+    ownership: { rating: "Restricted", urban: "Limited foreign ownership", rural: "No foreign ownership", restrictions: "SWIFT excluded. US sanctions active. No accessible banking for Western investors" },
+    social: { tier: 4, note: "Individual Iranians are extraordinary at pulling foreigners in. Systemic constraints complicate it." }
+  },
+
+  // NORTH AMERICA
+  {
+    name: "USA", flag: "🇺🇸", region: "North America",
+    tier: 2, trend: "→", summary: "Sun Belt thesis intact",
+    policy: "No restrictions for Australian nationals. 28–30 states restricting 'foreign adversary' nationals (China, Cuba, Iran, Russia, Venezuela, North Korea) near military infrastructure — irrelevant for Australians. Sun Belt thesis (Florida, Texas, Tennessee) intact. No systemic change for Western investors.",
+    pop: { current: "349.0M", growth1990: "+40%", annual: "+0.6%/yr", tfr: 1.6, projection: "+6%" },
+    tourism: { visitors: "79.0M", recent: "+6%", longer: "-4%", score: 59, status: "Steady" },
+    property: { city1: "New York", price1: 20602, city2: "Miami", price2: 7023, yoy: "+3%", pricetier: "Premium ($5k+)", trend: "Rising" },
+    ownership: { rating: "Moderate", urban: "Open federally; state patchwork growing", rural: "Federally open; state laws restrict adversaries", restrictions: "28–30 states restrict 'foreign adversary' nations near military/critical infra. CFIUS reviews. No federal residential ban" },
+    social: { tier: null, note: null }
+  },
+  {
+    name: "Canada", flag: "🇨🇦", region: "North America",
+    tier: 4, trend: "↓", summary: "Heavily regulated, low-yield",
+    policy: "Foreign Buyer Ban (2023–2025) lifted. But Toronto and Vancouver markets cooling significantly — rate sensitivity, affordability crisis, immigration reform all pressuring prices. One of the most heavily regulated, highest-entry, lowest-yield developed real estate environments in the world. Not a compelling case for international capital.",
+    pop: { current: "44.0M", growth1990: "+59%", annual: "+1.2%/yr", tfr: 1.5, projection: "+12%" },
+    tourism: { visitors: "26.0M", recent: "+5%", longer: "-6%", score: 60, status: "Steady" },
+    property: { city1: "Vancouver", price1: 9164, city2: "Toronto", price2: 8808, yoy: "-4%", pricetier: "Premium ($5k+)", trend: "Cooling" },
+    ownership: { rating: "Moderate", urban: "Foreign Buyer Ban lifted 2025", rural: "Agricultural land restrictions by province", restrictions: "Foreign Buyer Ban (2023–2025) lifted. Provinces like P.E.I. still cap non-resident farmland" },
+    social: { tier: null, note: null }
+  }
+];
+
+const REGION_ORDER = ["Latin America", "Caribbean", "Southeast Asia", "Eastern Europe", "Southern Europe", "Africa & ME", "North America"];
+
+const TIER_INFO = {
+  1: { color: "var(--t1)", label: "Active Opportunity", letter: "I" },
+  2: { color: "var(--t2)", label: "Solid / Conditional", letter: "II" },
+  3: { color: "var(--t3)", label: "Niche / Watch", letter: "III" },
+  4: { color: "var(--t4)", label: "Caution / Declining", letter: "IV" },
+  5: { color: "var(--t5)", label: "Avoid / Inaccessible", letter: "V" }
+};
+
+const SOCIAL_TIER_INFO = {
+  1: "Same Day, Same Group — instant inclusion",
+  2: "By the second day you have plans",
+  3: "Give it one good conversation",
+  4: "Takes one or two meetups, then solid",
+  5: "Warm but you'll work for it"
+};
+
+// ————————————————————————————————————————————————————————————————
+// STATE & RENDERING
+// ————————————————————————————————————————————————————————————————
+
+const state = {
+  tier: "all",
+  region: "all",
+  search: "",
+  sort: "tier"
+};
+
+function tierColor(t) { return `var(--t${t})`; }
+
+function num(v) {
+  if (v === null || v === undefined) return null;
+  if (typeof v === "number") return v;
+  const cleaned = String(v).replace(/[^\d.\-]/g, "");
+  return cleaned ? parseFloat(cleaned) : null;
+}
+
+function tonalClass(text) {
+  if (!text) return "muted";
+  if (text.startsWith("+") || text.startsWith("↑")) return "pos";
+  if (text.startsWith("-") || text.startsWith("↓")) return "neg";
+  return "";
+}
+
+function applyFilters() {
+  let list = COUNTRIES.filter(c => {
+    if (state.tier !== "all" && c.tier !== Number(state.tier)) return false;
+    if (state.region !== "all" && c.region !== state.region) return false;
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      if (!c.name.toLowerCase().includes(q) &&
+          !c.region.toLowerCase().includes(q) &&
+          !(c.policy && c.policy.toLowerCase().includes(q))) return false;
+    }
+    return true;
+  });
+
+  // sort
+  switch (state.sort) {
+    case "name":
+      list.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+    case "tourism":
+      list.sort((a, b) => (b.tourism?.score || 0) - (a.tourism?.score || 0));
+      break;
+    case "popgrowth":
+      list.sort((a, b) => num(b.pop?.growth1990) - num(a.pop?.growth1990));
+      break;
+    case "price-low":
+      list.sort((a, b) => (a.property?.price1 || 99999) - (b.property?.price1 || 99999));
+      break;
+    case "price-high":
+      list.sort((a, b) => (b.property?.price1 || 0) - (a.property?.price1 || 0));
+      break;
+    case "tier":
+    default:
+      list.sort((a, b) => {
+        if (a.tier !== b.tier) return a.tier - b.tier;
+        return a.name.localeCompare(b.name);
+      });
+  }
+
+  return list;
+}
+
+function renderGrid() {
+  const list = applyFilters();
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+
+  document.getElementById("result-count").textContent = list.length;
+  const ctx = [];
+  if (state.tier !== "all") ctx.push(`Tier ${state.tier}`);
+  else ctx.push("All Tiers");
+  if (state.region !== "all") ctx.push(state.region);
+  else ctx.push("All Regions");
+  document.getElementById("result-context").textContent = ctx.join(" · ");
+
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty">No jurisdictions match your filters.</div>';
+    return;
+  }
+
+  list.forEach((c, i) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.style.setProperty("--card-color", tierColor(c.tier));
+    card.dataset.country = c.name;
+
+    const trendStr = c.trend && c.trend !== "→" ? c.trend : "";
+    const popValue = c.pop?.annual || "—";
+    const tourismValue = c.tourism?.score ? `${c.tourism.score}/100` : "—";
+    const priceValue = c.property?.price1 ? `$${c.property.price1.toLocaleString()}` : "—";
+
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-title">
+          <span class="card-flag">${c.flag}</span>
+          <div>
+            <div class="card-name">${c.name}</div>
+            <div class="card-region">${c.region}</div>
+          </div>
+        </div>
+        <div class="tier-badge" data-trend="${trendStr}">
+          ${TIER_INFO[c.tier].letter}
+        </div>
+      </div>
+      <div class="card-summary">
+        <strong>Tier ${c.tier} · ${TIER_INFO[c.tier].label}</strong>
+        ${c.summary}
+      </div>
+      <div class="card-policy">${c.policy}</div>
+      <div class="card-metrics">
+        <div class="metric">
+          <div class="metric-label">Pop / yr</div>
+          <div class="metric-value ${tonalClass(popValue)}">${popValue}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Tourism</div>
+          <div class="metric-value">${tourismValue}</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">${c.property?.city1 || "Capital"}</div>
+          <div class="metric-value">${priceValue}/m²</div>
+        </div>
+      </div>
+    `;
+    card.style.animationDelay = `${Math.min(i, 12) * 30}ms`;
+    card.addEventListener("click", () => openModal(c));
+    grid.appendChild(card);
+  });
+}
+
+function renderHeroStats() {
+  document.getElementById("stat-countries").textContent = COUNTRIES.length;
+  document.getElementById("stat-t1").textContent = COUNTRIES.filter(c => c.tier === 1).length;
+  document.getElementById("stat-t2").textContent = COUNTRIES.filter(c => c.tier === 2).length;
+  document.getElementById("stat-avoid").textContent = COUNTRIES.filter(c => c.tier >= 4).length;
+}
+
+// ————————————————————————————————————————————————————————————————
+// MODAL
+// ————————————————————————————————————————————————————————————————
+
+function openModal(c) {
+  const modal = document.getElementById("modal");
+  const body = document.getElementById("modal-body");
+
+  modal.style.setProperty("--card-color", tierColor(c.tier));
+
+  const ratingClass = (c.ownership?.rating || "").toLowerCase().split(" ")[0];
+
+  const popHtml = c.pop ? `
+    <div class="data-grid">
+      <div class="data-cell">
+        <span class="label">Population</span>
+        <span class="value mono">${c.pop.current || "—"}</span>
+        <span class="sub">2026 estimate</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">Growth since 1990</span>
+        <span class="value ${tonalClass(c.pop.growth1990)}">${c.pop.growth1990 || "—"}</span>
+        <span class="sub">${c.pop.annual || ""}</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">Fertility rate</span>
+        <span class="value">${c.pop.tfr ?? "—"}</span>
+        <span class="sub">replacement = 2.1</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">2026–2036 forecast</span>
+        <span class="value ${tonalClass(c.pop.projection)}">${c.pop.projection || "—"}</span>
+        <span class="sub">decade outlook</span>
+      </div>
+    </div>` : "<p style='color:var(--text-3)'>Demographic data not tracked.</p>";
+
+  const tourismHtml = c.tourism ? `
+    <div class="data-grid">
+      <div class="data-cell">
+        <span class="label">Annual visitors</span>
+        <span class="value mono">${c.tourism.visitors || "—"}</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">Recent growth</span>
+        <span class="value ${tonalClass(c.tourism.recent)}">${c.tourism.recent || "—"}</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">3-year trend</span>
+        <span class="value ${tonalClass(c.tourism.longer)}">${c.tourism.longer || "—"}</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">Composite score</span>
+        <span class="value mono">${c.tourism.score ?? "—"}<span style="color:var(--text-3); font-size:0.6em"> / 100</span></span>
+        <span class="sub">${c.tourism.status || ""}</span>
+      </div>
+    </div>` : "<p style='color:var(--text-3)'>Tourism data not tracked.</p>";
+
+  const propHtml = c.property ? `
+    <div class="data-grid">
+      <div class="data-cell">
+        <span class="label">${c.property.city1}</span>
+        <span class="value mono">$${c.property.price1?.toLocaleString() || "—"}<span style="color:var(--text-3); font-size:0.6em"> /m²</span></span>
+        <span class="sub">primary market</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">${c.property.city2}</span>
+        <span class="value mono">$${c.property.price2?.toLocaleString() || "—"}<span style="color:var(--text-3); font-size:0.6em"> /m²</span></span>
+        <span class="sub">secondary market</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">YoY change</span>
+        <span class="value ${tonalClass(c.property.yoy)}">${c.property.yoy || "—"}</span>
+        <span class="sub">${c.property.trend || ""}</span>
+      </div>
+      <div class="data-cell">
+        <span class="label">Price tier</span>
+        <span class="value" style="font-size:18px">${c.property.pricetier || "—"}</span>
+      </div>
+    </div>` : "<p style='color:var(--text-3)'>Property price data not tracked.</p>";
+
+  const ownershipHtml = c.ownership ? `
+    <div class="ownership-grid">
+      <div class="ownership-row">
+        <div class="key">Rating</div>
+        <div class="val"><span class="ownership-rating ${ratingClass}">${c.ownership.rating}</span></div>
+      </div>
+      <div class="ownership-row">
+        <div class="key">Urban</div>
+        <div class="val">${c.ownership.urban}</div>
+      </div>
+      <div class="ownership-row">
+        <div class="key">Rural</div>
+        <div class="val">${c.ownership.rural}</div>
+      </div>
+      <div class="ownership-row">
+        <div class="key">Key terms</div>
+        <div class="val">${c.ownership.restrictions}</div>
+      </div>
+    </div>` : "<p style='color:var(--text-3)'>Ownership data not tracked.</p>";
+
+  const socialHtml = c.social && c.social.tier ? `
+    <div class="social-tier-display">
+      ${[1,2,3,4,5].map(t => `<div class="social-pip ${t <= c.social.tier ? "fill" : ""}"></div>`).join("")}
+    </div>
+    <div style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--text-3); text-transform: uppercase; margin-bottom: 8px;">
+      Social Tier ${c.social.tier} of 5
+    </div>
+    <div style="font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--text); line-height: 1.5; margin-bottom: 8px;">
+      ${SOCIAL_TIER_INFO[c.social.tier]}
+    </div>
+    <div style="color: var(--text-2); font-size: 14px; line-height: 1.5;">${c.social.note || ""}</div>
+  ` : "<p style='color:var(--text-3)'>Social integration not assessed for this jurisdiction.</p>";
+
+  body.innerHTML = `
+    <div class="modal-hero" style="--card-color: ${tierColor(c.tier)}; border-left-color: ${tierColor(c.tier)}">
+      <div class="modal-region">${c.region}</div>
+      <h2 class="modal-title"><span class="flag">${c.flag}</span> ${c.name}</h2>
+      <div class="modal-tier-row">
+        <span class="modal-tier-label" style="color: ${tierColor(c.tier)}; border-color: ${tierColor(c.tier)}">Tier ${c.tier} · ${TIER_INFO[c.tier].label}${c.trend && c.trend !== "→" ? "  " + c.trend : ""}</span>
+      </div>
+      <div class="modal-summary" style="margin-top: 14px;">${c.summary}</div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Policy &amp; thesis</div>
+      <p class="modal-policy">${c.policy}</p>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Demographics</div>
+      ${popHtml}
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Tourism (STR demand)</div>
+      ${tourismHtml}
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Property prices (supply)</div>
+      ${propHtml}
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Foreign ownership rules</div>
+      ${ownershipHtml}
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-label">Social integration</div>
+      ${socialHtml}
+    </div>
+  `;
+
+  modal.classList.add("open");
+  document.body.classList.add("modal-open");
+  modal.scrollTop = 0;
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+  document.body.classList.remove("modal-open");
+}
+
+// ————————————————————————————————————————————————————————————————
+// EVENTS
+// ————————————————————————————————————————————————————————————————
+
+document.querySelectorAll(".chip[data-filter]").forEach(chip => {
+  chip.addEventListener("click", () => {
+    const filter = chip.dataset.filter;
+    const value = chip.dataset.value;
+    state[filter] = value;
+    document.querySelectorAll(`.chip[data-filter="${filter}"]`).forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    renderGrid();
+  });
+});
+
+document.getElementById("search").addEventListener("input", e => {
+  state.search = e.target.value.trim();
+  renderGrid();
+});
+
+document.getElementById("sort").addEventListener("change", e => {
+  state.sort = e.target.value;
+  renderGrid();
+});
+
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("modal").addEventListener("click", e => {
+  if (e.target.id === "modal") closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+// init
+renderHeroStats();
+renderGrid();
+</script>
+
+</body>
+</html>
